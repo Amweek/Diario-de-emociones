@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi diario de emociones</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#141a3a;--card:#fffdfe;--ink:#b8336a;--mute:#a03d70;--line:#f6cfe0;--acc:#d6467f;--acc-ink:#fff;--soft:#ffe6f0;--ttl:#7a3fb0;--sky:#dcf0fb;--skyl:#b3dbf0}
+:root:not([data-theme="light"]){}
+
+:root[data-theme="dark"]{--bg:#141a3a;--card:#fffdfe;--ink:#b8336a;--mute:#a03d70;--line:#f6cfe0;--acc:#d6467f;--acc-ink:#fff;--soft:#ffe6f0;--ttl:#7a3fb0;--sky:#dcf0fb;--skyl:#b3dbf0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background-color:#141a3a;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 70px,#e8dcff,transparent),radial-gradient(1.5px 1.5px at 150px 20px,#fff,transparent),radial-gradient(1px 1px at 60px 130px,#fff,transparent),radial-gradient(1px 1px at 180px 150px,#d6c8ff,transparent),radial-gradient(1px 1px at 40px 90px,#fff,transparent),radial-gradient(2px 2px at 200px 200px,#fff6c9,transparent),linear-gradient(180deg,#0e1330,#1e2754);background-size:200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,317px 317px,433px 433px,100% 100%;background-attachment:fixed;color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px;position:relative;z-index:1}
+h1{font-size:1.8rem;margin:.2em 0 .1em;font-style:italic;color:#efe6ff}
+.sub{color:#cfc3f5;margin:0 0 18px;font-family:system-ui,sans-serif;font-size:.92rem}
+nav{display:flex;gap:8px;margin-bottom:16px;font-family:system-ui,sans-serif;flex-wrap:wrap}
+button{font:inherit;font-family:system-ui,sans-serif;cursor:pointer}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tab.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(214,70,127,.10)}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+label.f:first-child{margin-top:0}
+input[type=password],input[type=text],input[type=date],input[type=time],input[type=number],textarea{width:100%;font:inherit;font-family:system-ui,sans-serif;color:var(--ink);background:var(--sky);border:1px solid var(--skyl);border-radius:10px;padding:10px}
+textarea{min-height:76px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.rv{font-family:system-ui,sans-serif;color:var(--acc);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--skyl);background:var(--sky);color:var(--ink);font-size:.9rem}
+.chip.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+.primary{background:linear-gradient(135deg,var(--acc),#b05fd0);color:var(--acc-ink);border:0;border-radius:999px;padding:11px 20px;font-weight:700;box-shadow:0 3px 10px rgba(214,70,127,.25)}
+.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+details.e{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px;margin-bottom:10px}
+details.e summary{cursor:pointer;font-family:system-ui,sans-serif;list-style:none}
+details.e summary b{color:var(--acc)}
+.d{color:var(--mute);font-size:.85rem;display:block}
+.q{font-weight:600;margin:12px 0 2px;font-size:.9rem;color:var(--mute);font-family:system-ui,sans-serif}
+.a{white-space:pre-wrap;margin:0}
+.empty{color:var(--mute);text-align:center;padding:24px;font-family:system-ui,sans-serif}
+.bars div{display:flex;align-items:center;gap:8px;margin:6px 0;font-family:system-ui,sans-serif;font-size:.9rem}
+.bars span.n{width:110px}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--acc)}
+.set{display:flex;gap:8px;align-items:center;margin:8px 0}
+.set input[type=text]{flex:1}
+.note{color:var(--mute);font-size:.85rem;font-family:system-ui,sans-serif}
+.ck{width:30px;height:30px;border-radius:8px;border:1px solid var(--skyl);background:var(--sky);color:var(--acc-ink);font-size:1rem;padding:0}
+.ck.on{background:var(--acc);border-color:var(--acc)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.85rem}
+th,td{padding:6px 4px;text-align:center}
+td.l,th.l{text-align:left;min-width:110px}
+th.td{color:var(--acc)}
+select{font:inherit;font-family:system-ui,sans-serif;color:var(--ink);background:var(--sky);border:1px solid var(--skyl);border-radius:10px;padding:8px}
+pre.pv{white-space:pre-wrap;font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;margin:0}
+label.cb{display:block;margin:6px 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.wbar{display:flex;gap:8px;align-items:flex-end;height:120px;margin:6px 0 4px}
+.wc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-family:system-ui,sans-serif;font-size:.75rem;color:var(--mute);gap:3px}
+.wc i{display:block;width:70%;max-width:28px;border-radius:8px 8px 4px 4px;background:linear-gradient(var(--acc),#f7b6d2)}
+.abi{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:8px 0;font-family:system-ui,sans-serif;font-size:.9rem}
+.abi span{flex:1}
+.dh{font-family:system-ui,sans-serif;font-weight:700;color:var(--ttl);margin:18px 0 8px;text-transform:capitalize}
+.ov{position:fixed;inset:0;z-index:50;background:var(--card);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.ovc{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+.ovc h2{font-style:italic;color:var(--ttl)}
+.ovc pre.pv{font-size:1.02rem;line-height:1.65;font-family:Georgia,serif;margin-bottom:20px}
+h3{color:var(--ttl);margin:.2em 0 .6em}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.deco{width:110px;flex:none}
+.fl{position:fixed;bottom:0;width:120px;opacity:.55;pointer-events:none;z-index:0}
+.fl-l{left:0}
+.fl-r{right:0;transform:scaleX(-1)}
+main>section>.note,main>section>.empty,main>section>.dh,main>section>.row strong{color:#d9ccff}
+.pct{font-size:2rem;font-weight:700;color:var(--acc);font-family:system-ui,sans-serif}
+.pbar{height:16px;border-radius:999px;background:var(--sky);overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#b05fd0);border-radius:999px}
+body.locked main{visibility:hidden}
+.gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 0,#2a2f66,#0f1530);padding:20px;overflow:auto}
+.gcard{background:var(--card);border-radius:24px;padding:28px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.gcard h2{color:var(--ttl);font-style:italic;margin:.4em 0}
+.seal{width:64px;height:64px;border-radius:50%;border:3px double var(--ttl);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.8rem;font-style:italic;color:var(--ttl);background:var(--soft)}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-family:system-ui,sans-serif;color:#d9ccff;font-size:.9rem}
+.who .seal{width:34px;height:34px;font-size:1rem;margin:0;border-width:2px}
+.ps-b{font-size:.8rem;margin:4px 6px 0 0;padding:3px 10px;border-radius:999px;border:1px solid var(--skyl);background:var(--sky);color:var(--ink)}
+.ps-qa textarea{margin-top:6px}
+.ps-a.ul{text-decoration:underline;text-decoration-color:var(--ttl);text-decoration-thickness:3px;text-underline-offset:3px;background:#fff3b0}
+.ps-n{margin-top:6px;padding:8px 10px;border-left:4px solid var(--ttl);background:#f3eafc;color:#4b2a7a;font-size:1.05rem;border-radius:6px}
+td.l input{min-width:150px}
+.psd{font-family:system-ui,sans-serif}
+.ps-h{font-size:1.9rem;color:var(--ttl);margin:.2em 0 .1em;font-family:Georgia,serif;font-style:italic}
+.ps-sub{color:var(--mute);margin-bottom:10px;font-size:1.05rem}
+.ps-t{font-size:1.45rem;color:var(--ttl);border-bottom:2px solid var(--line);padding-bottom:4px;margin:28px 0 10px}
+.ps-d{font-size:1.15rem;font-weight:700;color:var(--acc);margin:20px 0 6px}
+.ps-qa{margin:10px 0}
+.ps-q{font-size:1rem;font-weight:700;color:#2f7fae}
+.ps-a{font-size:1.2rem;line-height:1.5;color:var(--ink);white-space:pre-wrap}
+.hide{display:none}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="tu"><path d="M20 78V38" stroke="#7aa77a" stroke-width="3" fill="none"/><path d="M20 72C8 68 6 54 10 48C14 56 18 62 20 68Z" fill="#8fbf8f"/><path d="M8 14C8 30 14 40 20 40C26 40 32 30 32 14L26 22L20 10L14 22Z" fill="#9b6bc9"/></g>
+<g id="fw"><circle cx="10" cy="4" r="4.5" fill="#b58fe0"/><circle cx="16" cy="9" r="4.5" fill="#b58fe0"/><circle cx="14" cy="16" r="4.5" fill="#b58fe0"/><circle cx="6" cy="16" r="4.5" fill="#b58fe0"/><circle cx="4" cy="9" r="4.5" fill="#b58fe0"/><circle cx="10" cy="10" r="3" fill="#f6d36b"/></g>
+</defs></svg>
+<svg class="fl fl-l" viewBox="0 0 130 70" aria-hidden="true"><use href="#tu" transform="translate(4,6) scale(.8)"/><use href="#tu" transform="translate(44,18) scale(.62)"/><path d="M98 68V40" stroke="#7aa77a" stroke-width="2" fill="none"/><use href="#fw" transform="translate(88,22)"/></svg>
+<svg class="fl fl-r" viewBox="0 0 130 70" aria-hidden="true"><use href="#tu" transform="translate(10,14) scale(.66)"/><path d="M70 68V44" stroke="#7aa77a" stroke-width="2" fill="none"/><use href="#fw" transform="translate(60,26)"/><use href="#tu" transform="translate(90,4) scale(.85)"/></svg>
+<main>
+<header class="hd"><div><h1>Mi diario de emociones</h1>
+<p class="sub">Un espacio solo mío para escuchar lo que siento y entender qué necesito.</p><div id="who" class="who"></div></div>
+<svg class="deco" viewBox="0 0 130 70" aria-hidden="true"><use href="#tu" transform="translate(4,6) scale(.8)"/><use href="#tu" transform="translate(44,18) scale(.62)"/><path d="M98 68V40" stroke="#7aa77a" stroke-width="2" fill="none"/><use href="#fw" transform="translate(88,22)"/><path d="M121 68V48" stroke="#7aa77a" stroke-width="2" fill="none"/><use href="#fw" transform="translate(114,36) scale(.7)"/></svg></header>
+<nav>
+<button class="tab on" data-v="new">Nuevo registro</button>
+<button class="tab" data-v="chk">Lista de chequeo</button>
+<button class="tab" data-v="abr">Abrumada</button>
+<button class="tab" data-v="list">Mis registros</button>
+<button class="tab" data-v="pat">Patrones</button>
+<button class="tab" data-v="sue">Diario de sueño</button>
+<button class="tab" data-v="pan">Aparatos</button>
+<button class="tab" data-v="psi">Para mi psicóloga</button>
+<button class="tab" data-v="cfg">Personalizar</button>
+</nav>
+<section id="new"></section>
+<section id="list" class="hide"></section>
+<section id="pat" class="hide"></section>
+<section id="cfg" class="hide"></section>
+<section id="chk" class="hide"></section>
+<section id="abr" class="hide"></section>
+<section id="sue" class="hide"></section>
+<section id="pan" class="hide"></section>
+<section id="psi" class="hide"></section>
+</main>
+<script>
+(function(){
+var KEY='diario-emociones-v1';
+var FIELDS=[
+{k:'emocion',l:'¿Qué siento? (puedo elegir varias)',t:'chips'},
+{k:'intensidad',l:'Intensidad (0 a 10)',t:'range'},
+{k:'cuerpo',l:'¿Dónde lo siento en el cuerpo?',t:'text'},
+{k:'hecho',l:'¿Qué pasó? (solo los hechos)',t:'area'},
+{k:'pensamiento',l:'¿Qué pensamiento acompaña esta emoción?',t:'area'},
+{k:'mensaje',l:'¿Qué me quiere decir esta emoción?',t:'area'},
+{k:'necesito',l:'¿Qué necesito?',t:'area'},
+{k:'accion',l:'Una acción pequeña que puedo hacer',t:'area'},
+{k:'cierre',l:'¿Cómo me siento ahora? (0 a 10)',t:'range'},
+{k:'terapia',l:'Para llevar a terapia: lo que quiero hablar y por qué me importa',t:'area'},
+{k:'claves',l:'Palabras clave de este tema',t:'chips'},
+{k:'pregunta',l:'Lo que quiero preguntar o pedir en sesión',t:'area'}];
+var EMO=['Frustración','Tristeza','Rabia','Miedo','Ansiedad','Culpa','Cansancio','Soledad','Alegría','Calma'];
+var mem=null;
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return mem||{entries:[],cfg:{labels:{},off:{},emotions:EMO.slice()}}}
+var S=load();
+if(!S.cfg)S.cfg={labels:{},off:{},emotions:EMO.slice()};
+if(!S.check)S.check={items:[{id:1,n:'Tender la cama',f:'d'},{id:2,n:'Tomar agua',f:'d'},{id:3,n:'Cepillarme',f:'d'},{id:4,n:'Leer',f:'d'},{id:5,n:'Bañarme',f:'d'},{id:6,n:'Ordenar',f:'s'}],done:{}};
+if(!S.check.v2){['Hacer ejercicio físico','Leer la Biblia','Comer','Tomar vitaminas','Tomar la pastilla'].forEach(function(n,i){S.check.items.push({id:100+i,n:n,f:'d'})});S.check.v2=1;save()}
+if(!S.check.v3){['Trabajar','Salir al sol','Hablar con Dios'].forEach(function(n,i){S.check.items.push({id:200+i,n:n,f:'d'})});S.check.v3=1;save()}
+if(!S.abr)S.abr=[];
+if(!S.sue)S.sue=[];
+if(!S.pan)S.pan=[];
+if(!S.ps)S.ps={ul:{},nt:{},td:{},tasks:[]};
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function lab(f){return S.cfg.labels[f.k]||f.l}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fdate(s){var p=s.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+var cur={},savedOk=false,curEdit=null;
+function showTab(v){['new','chk','abr','list','pat','sue','pan','psi','cfg'].forEach(function(x){$(x).classList.toggle('hide',x!==v)});
+document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+if(v==='new')rForm();if(v==='list')rList();if(v==='pat')rPat();if(v==='cfg')rCfg();if(v==='chk')rChk();if(v==='psi')rPsi();if(v==='sue')rSue();if(v==='abr')rAbr();if(v==='pan')rPan()}
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){showTab(b.dataset.v)}});
+
+function rForm(){
+var box=$('new');box.textContent='';
+if(savedOk){savedOk=false;var bn=el('div','card');bn.appendChild(el('p',null,'Guardado ✓ ¿Sucedió otra cosa este mismo día, con otra emoción? Puedes registrarla abajo con la misma fecha.'));var vb=el('button','ghost','Ver mis registros');vb.onclick=function(){showTab('list')};bn.appendChild(vb);box.appendChild(bn)}
+if(curEdit){var eb=el('div','card');eb.appendChild(el('p',null,'Estás corrigiendo un registro ya guardado. Cambia lo que necesites y guarda.'));var cb2=el('button','ghost','Cancelar');cb2.onclick=function(){curEdit=null;cur={};rForm()};eb.appendChild(cb2);box.appendChild(eb)}
+var c=el('div','card');
+c.appendChild(el('label','f','Fecha'));
+var di=document.createElement('input');di.type='date';di.value=cur.fecha||today();di.oninput=function(){cur.fecha=di.value};cur.fecha=di.value;c.appendChild(di);
+FIELDS.forEach(function(f){
+if(S.cfg.off[f.k])return;
+c.appendChild(el('label','f',lab(f)));
+if(f.t==='chips'){
+var w=el('div','chips');var kk=f.k,lst=kk==='emocion'?S.cfg.emotions:KW;
+chipsFor(w,cur[kk],function(v){cur[kk]=v;rForm()},lst);
+c.appendChild(w);
+var o=document.createElement('input');o.type='text';o.placeholder=(kk==='emocion'?'Otra emoción…':'Otra palabra clave…')+' (escribe y presiona Enter)';o.style.marginTop='8px';
+o.onkeydown=function(ev){if(ev.key==='Enter'&&o.value.trim()){ev.preventDefault();var t=o.value.trim();if(!hasE(cur[kk],t))cur[kk]=togE(cur[kk],t);rForm()}};c.appendChild(o);
+}else if(f.t==='range'){
+var r=document.createElement('input');r.type='range';r.min=0;r.max=10;r.value=cur[f.k]!=null?cur[f.k]:5;cur[f.k]=r.value;
+var v=el('span','rv',' '+r.value);r.oninput=function(){cur[f.k]=r.value;v.textContent=' '+r.value};
+var wr=el('div');wr.appendChild(r);wr.appendChild(v);c.appendChild(wr);
+}else{
+var i=f.t==='text'?document.createElement('input'):document.createElement('textarea');
+if(f.k==='terapia'||f.k==='pregunta')i.style.minHeight='140px';
+if(f.t==='text')i.type='text';i.value=cur[f.k]||'';i.oninput=function(){cur[f.k]=i.value};c.appendChild(i);
+}});
+var row=el('div','row');
+var sv=el('button','primary',curEdit?'Guardar cambios':'Guardar registro');
+sv.onclick=function(){
+var e={id:curEdit||Date.now(),fecha:cur.fecha||today()};if(curEdit)S.entries=S.entries.filter(function(x){return x.id!==curEdit});
+FIELDS.forEach(function(f){if(cur[f.k]!=null&&cur[f.k]!=='')e[f.k]=cur[f.k]});
+S.entries.push(e);save();var was=!!curEdit;curEdit=null;cur={fecha:e.fecha};if(was){cur={};showTab('list')}else{savedOk=true;rForm()}};
+var cl=el('button','ghost','Limpiar');cl.onclick=function(){cur={};rForm()};
+row.appendChild(sv);row.appendChild(cl);c.appendChild(row);
+box.appendChild(c);
+box.appendChild(el('p','note','Puedes guardar varios registros el mismo día, cada uno con su emoción y su situación. Tus registros se guardan en este navegador. Usa “Exportar” en Mis registros para tener una copia.'));
+}
+
+function rList(){
+var box=$('list');box.textContent='';
+var bar=el('div','row');bar.style.marginTop='0';
+var ex=el('button','ghost','Exportar copia (.txt)');
+ex.onclick=function(){
+var t=S.entries.slice().sort(function(a,b){return a.fecha<b.fecha?-1:1}).map(function(e){
+var s='== '+fdate(e.fecha)+' ==\n';
+FIELDS.forEach(function(f){if(e[f.k]!=null)s+=lab(f)+': '+e[f.k]+'\n'});return s}).join('\n');
+saveTxt('mi-diario-emociones.txt',t||'Sin registros')};
+bar.appendChild(ex);box.appendChild(bar);
+if(!S.entries.length){box.appendChild(el('div','empty','Aún no hay registros. Crea el primero en “Nuevo registro”.'));return}
+var lastF='';S.entries.slice().sort(function(a,b){return a.fecha===b.fecha?b.id-a.id:(a.fecha<b.fecha?1:-1)}).forEach(function(e){
+if(e.fecha!==lastF){lastF=e.fecha;var nn=S.entries.filter(function(x){return x.fecha===e.fecha}).length;box.appendChild(el('div','dh',fdate(e.fecha)+(nn>1?' · '+nn+' situaciones':'')))}
+var d=document.createElement('details');d.className='e';
+var s=document.createElement('summary');
+var b=el('b',null,e.emocion||'Sin emoción');s.appendChild(b);
+if(e.intensidad!=null)s.appendChild(document.createTextNode(' · '+e.intensidad+'/10'));
+s.appendChild(el('span','d',fdate(e.fecha)));d.appendChild(s);
+FIELDS.forEach(function(f){if(f.k==='emocion'||e[f.k]==null)return;
+d.appendChild(el('div','q',lab(f)));d.appendChild(el('p','a',e[f.k]))});
+var ed=el('button','ghost','Editar');ed.style.cssText='margin-top:14px;margin-right:8px';ed.onclick=function(){cur={fecha:e.fecha};FIELDS.forEach(function(f){if(e[f.k]!=null)cur[f.k]=e[f.k]});curEdit=e.id;showTab('new')};d.appendChild(ed);
+var del=el('button','ghost','Eliminar');del.style.marginTop='14px';
+del.onclick=function(){if(del.dataset.s){S.entries=S.entries.filter(function(x){return x.id!==e.id});save();rList()}else{del.dataset.s=1;del.textContent='¿Seguro? Toca otra vez'}};
+d.appendChild(del);box.appendChild(d)});
+}
+
+function rPat(){
+var box=$('pat');box.textContent='';var c=el('div','card');
+c.appendChild(el('h3',null,'Emociones que más se repiten'));
+var n={};S.entries.forEach(function(e){emos(e.emocion).forEach(function(x){n[x]=(n[x]||0)+1})});
+var k=Object.keys(n).sort(function(a,b){return n[b]-n[a]});
+if(!k.length){c.appendChild(el('div','empty','Cuando tengas algunos registros, aquí verás tus patrones.'))}
+else{var mx=n[k[0]];var w=el('div','bars');
+k.forEach(function(x){var r=document.createElement('div');r.appendChild(el('span','n',x));var i=document.createElement('i');i.style.width=Math.round(n[x]/mx*60)+'%';r.appendChild(i);r.appendChild(el('span',null,String(n[x])));w.appendChild(r)});c.appendChild(w)}
+var ch=S.entries.filter(function(e){return e.intensidad!=null&&e.cierre!=null});
+if(ch.length){var avg=ch.reduce(function(a,e){return a+(e.intensidad-e.cierre)},0)/ch.length;
+c.appendChild(el('p','note','En promedio, escribir me ayuda a bajar la intensidad '+avg.toFixed(1)+' puntos.'))}
+box.appendChild(c);
+var m=S.entries.filter(function(e){return e.terapia}).slice(-5).reverse();
+if(m.length){var t=el('div','card');t.appendChild(el('h3',null,'Temas para llevar a terapia'));
+m.forEach(function(e){var p=el('p','a','• '+e.terapia);t.appendChild(p)});box.appendChild(t)}
+}
+
+function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function mon(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+var wk=mon(new Date()),editC=false,psiR='30',psiSel={},psiInc=true;
+var DN=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+function has(k,id){return (S.check.done[k]||[]).indexOf(id)>=0}
+function tog(k,id){var a=S.check.done[k]||(S.check.done[k]=[]);var i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save()}
+function ckb(on,fn,lbl){var b=el('button','ck'+(on?' on':''),on?'✓':'');b.type='button';b.setAttribute('aria-label',lbl);b.onclick=fn;return b}
+function mkSel(opts,v,fn){var s=document.createElement('select');opts.forEach(function(o){var p=document.createElement('option');p.value=o[0];p.textContent=o[1];s.appendChild(p)});s.value=v;s.onchange=function(){fn(s.value)};return s}
+var FQ=[['d','Diaria'],['s','Semanal']];
+function rChk(){
+var box=$('chk');box.textContent='';
+var end=new Date(wk);end.setDate(end.getDate()+6);
+var fo={day:'numeric',month:'short'};
+var bar=el('div','row');bar.style.marginTop='0';
+var p=el('button','ghost','‹');p.setAttribute('aria-label','Semana anterior');p.onclick=function(){wk.setDate(wk.getDate()-7);rChk()};
+var n=el('button','ghost','›');n.setAttribute('aria-label','Semana siguiente');n.onclick=function(){wk.setDate(wk.getDate()+7);rChk()};
+var hoy=el('button','ghost','Hoy');hoy.onclick=function(){wk=mon(new Date());rChk()};
+var ed=el('button','ghost',editC?'Listo':'Editar lista');ed.onclick=function(){editC=!editC;rChk()};
+bar.appendChild(p);bar.appendChild(el('strong',null,wk.toLocaleDateString('es-CO',fo)+' – '+end.toLocaleDateString('es-CO',fo)));bar.appendChild(n);bar.appendChild(hoy);bar.appendChild(ed);
+box.appendChild(bar);
+var its=S.check.items;
+var c=el('div','card');c.style.marginTop='14px';
+if(editC){
+c.appendChild(el('p','note','Cambia el nombre, elige si es diaria o semanal, o elimínala.'));
+its.forEach(function(it){var r=el('div','set');var t=document.createElement('input');t.type='text';t.value=it.n;t.oninput=function(){it.n=t.value;save()};
+var s=mkSel(FQ,it.f,function(v){it.f=v;save()});
+var x=el('button','ghost','✕');x.setAttribute('aria-label','Eliminar');x.onclick=function(){S.check.items=S.check.items.filter(function(y){return y!==it});save();rChk()};
+r.appendChild(t);r.appendChild(s);r.appendChild(x);c.appendChild(r)});
+var r2=el('div','set');var t2=document.createElement('input');t2.type='text';t2.placeholder='Nueva acción…';
+var fv='d';var s2=mkSel(FQ,'d',function(v){fv=v});
+var a=el('button','primary','Añadir');a.onclick=function(){if(t2.value.trim()){S.check.items.push({id:Date.now(),n:t2.value.trim(),f:fv});save();rChk()}};
+r2.appendChild(t2);r2.appendChild(s2);r2.appendChild(a);c.appendChild(r2);box.appendChild(c);return}
+var D=its.filter(function(i){return i.f==='d'}),W=its.filter(function(i){return i.f==='s'});
+c.appendChild(el('h3',null,'Diarias'));
+if(!D.length)c.appendChild(el('p','note','No hay acciones diarias. Agrégalas en Editar lista.'));
+else{
+var tw=el('div','tw'),tb=document.createElement('table'),hr=document.createElement('tr');
+hr.appendChild(el('th','l',''));
+var t0=dstr(new Date());
+for(var i=0;i<7;i++){var d=new Date(wk);d.setDate(d.getDate()+i);hr.appendChild(el('th',dstr(d)===t0?'td':'',DN[i]+' '+d.getDate()))}
+tb.appendChild(hr);
+var tot=0;
+D.forEach(function(it){var r=document.createElement('tr');r.appendChild(el('td','l',it.n));
+for(var j=0;j<7;j++){(function(j){var d=new Date(wk);d.setDate(d.getDate()+j);var k=dstr(d);var on=has(k,it.id);if(on)tot++;var td=document.createElement('td');td.appendChild(ckb(on,function(){tog(k,it.id);rChk()},it.n+' '+k));r.appendChild(td)})(j)}
+tb.appendChild(r)});
+tw.appendChild(tb);c.appendChild(tw);
+c.appendChild(el('p','note','Esta semana: '+tot+' de '+(D.length*7)+' marcadas.'))}
+box.appendChild(c);
+var c2=el('div','card');c2.appendChild(el('h3',null,'Semanales'));
+var wkk='w'+dstr(wk);
+if(!W.length)c2.appendChild(el('p','note','No hay acciones semanales. Agrégalas en Editar lista.'));
+W.forEach(function(it){var r=el('div','set');r.appendChild(ckb(has(wkk,it.id),function(){tog(wkk,it.id);rChk()},it.n));r.appendChild(el('span',null,it.n));c2.appendChild(r)});
+box.appendChild(c2);
+var dn=0,tt=D.length*7+W.length;D.forEach(function(it){for(var j=0;j<7;j++){var dd=new Date(wk);dd.setDate(dd.getDate()+j);if(has(dstr(dd),it.id))dn++}});W.forEach(function(it){if(has(wkk,it.id))dn++});
+var pct=tt?Math.round(dn/tt*100):0;
+var pc=el('div','card');pc.appendChild(el('h3',null,'Mi avance de la semana'));
+pc.appendChild(el('div','pct',pct+'%'));
+var pb=el('div','pbar');var pf=document.createElement('i');pf.style.width=pct+'%';pb.appendChild(pf);pc.appendChild(pb);
+pc.appendChild(el('p','note',dn+' de '+tt+' cosas hechas esta semana'));
+box.appendChild(pc);
+}
+function emos(s){return s?String(s).split(/\s*,\s*/).filter(Boolean):[]}
+function hasE(s,n){return emos(s).indexOf(n)>=0}
+function togE(s,n){var a=emos(s),i=a.indexOf(n);if(i<0)a.push(n);else a.splice(i,1);return a.join(', ')}
+function chipsFor(w,val,fn,lst){var all=(lst||S.cfg.emotions).slice();emos(val).forEach(function(x){if(all.indexOf(x)<0)all.push(x)});all.forEach(function(n){var b=el('button','chip'+(hasE(val,n)?' on':''),n);b.type='button';b.onclick=function(){fn(togE(val,n))};w.appendChild(b)})}
+var awk=mon(new Date());
+function rAbr(){
+var box=$('abr');box.textContent='';
+var end=new Date(awk);end.setDate(end.getDate()+6);
+var fo={day:'numeric',month:'short'};
+var bar=el('div','row');bar.style.marginTop='0';bar.style.marginBottom='14px';
+var p=el('button','ghost','‹');p.setAttribute('aria-label','Semana anterior');p.onclick=function(){awk.setDate(awk.getDate()-7);rAbr()};
+var n=el('button','ghost','›');n.setAttribute('aria-label','Semana siguiente');n.onclick=function(){awk.setDate(awk.getDate()+7);rAbr()};
+var hoy=el('button','ghost','Hoy');hoy.onclick=function(){awk=mon(new Date());rAbr()};
+bar.appendChild(p);bar.appendChild(el('strong',null,awk.toLocaleDateString('es-CO',fo)+' – '+end.toLocaleDateString('es-CO',fo)));bar.appendChild(n);bar.appendChild(hoy);
+box.appendChild(bar);abrCard(box)}
+var KW=['Familia','Pareja','Trabajo','Dinero','Salud','Cuerpo','Autoestima','Límites','Culpa','Control','Soledad','Fe','Sueño','Futuro','Descanso','Expectativas'];
+var abrN=5,abrC='',abrH='',abrE='',abrK='',abrF='',abrD='',abrEdit=null;
+var AL=['Puedo con todo','Me pesa un poco','Me cuesta seguir','Estoy desbordada','Llegué al límite'];
+function abrLvl(n){return AL[Math.min(4,Math.floor(n/2.01))]}
+function abrCard(box){
+var c=el('div','card');
+c.appendChild(el('h3',null,'Cuando me sienta abrumada'));
+c.appendChild(el('p','note','Anoto aquí cuánto me desborda para ver hasta dónde llega y qué me ayuda.'));
+c.appendChild(el('label','f','Fecha'));var ad=document.createElement('input');ad.type='date';ad.value=abrD||dstr(new Date());ad.oninput=function(){abrD=ad.value};c.appendChild(ad);
+var r=document.createElement('input');r.type='range';r.min=0;r.max=10;r.value=abrN;
+var v=el('div','rv',abrN+' · '+abrLvl(abrN));
+r.oninput=function(){abrN=+r.value;v.textContent=abrN+' · '+abrLvl(abrN)};
+c.appendChild(r);c.appendChild(v);
+c.appendChild(el('label','f','¿Cómo me siento?'));
+var w2=el('div','chips');chipsFor(w2,abrE,function(v){abrE=v;rAbr()});c.appendChild(w2);
+c.appendChild(el('label','f','¿Qué es lo que me está cargando?'));
+var a3=document.createElement('input');a3.type='text';a3.value=abrK;a3.oninput=function(){abrK=a3.value};c.appendChild(a3);
+c.appendChild(el('label','f','¿Qué me frena?'));
+var a4=document.createElement('input');a4.type='text';a4.value=abrF;a4.oninput=function(){abrF=a4.value};c.appendChild(a4);
+c.appendChild(el('label','f','¿Qué lo provocó?'));
+var a1=document.createElement('input');a1.type='text';a1.value=abrC;a1.oninput=function(){abrC=a1.value};c.appendChild(a1);
+c.appendChild(el('label','f','¿Qué me ayudó o qué necesito?'));
+var a2=document.createElement('input');a2.type='text';a2.value=abrH;a2.oninput=function(){abrH=a2.value};c.appendChild(a2);
+var row=el('div','row');var sv=el('button','primary',abrEdit?'Guardar cambios':'Guardar este momento');
+sv.onclick=function(){if(abrEdit)S.abr=S.abr.filter(function(x){return x.id!==abrEdit});S.abr.push({id:abrEdit||Date.now(),fecha:abrD||dstr(new Date()),nivel:abrN,emocion:abrE,carga:abrK,frena:abrF,causa:abrC,ayuda:abrH});abrC='';abrH='';abrE='';abrK='';abrF='';abrD='';abrEdit=null;abrN=5;save();rAbr()};
+row.appendChild(sv);c.appendChild(row);
+c.appendChild(el('div','q','Lo más alto de cada día de la semana (0 a 10)'));
+var wb=el('div','wbar');
+for(var i=0;i<7;i++){var d=new Date(awk);d.setDate(d.getDate()+i);var k=dstr(d);var m=-1;S.abr.forEach(function(e){if(e.fecha===k&&e.nivel>m)m=e.nivel});
+var col=el('div','wc');var bar=document.createElement('i');bar.style.height=(m<0?4:6+m*8)+'px';if(m<0)bar.style.opacity='.25';bar.style.background=m>=7?'var(--ttl)':m>=4?'var(--acc)':'#f7b6d2';
+col.appendChild(el('span',null,m<0?'':String(m)));col.appendChild(bar);col.appendChild(el('span',null,DN[i]));wb.appendChild(col)}
+c.appendChild(wb);
+var ws=dstr(awk),we=new Date(awk);we.setDate(we.getDate()+6);we=dstr(we);var rc=S.abr.filter(function(e){return e.fecha>=ws&&e.fecha<=we}).sort(function(a,b){return a.fecha<b.fecha?1:a.fecha>b.fecha?-1:b.id-a.id});
+if(rc.length){c.appendChild(el('div','q','Momentos de esta semana'));
+rc.forEach(function(e){var li=el('div','abi');li.appendChild(el('b',null,e.nivel+'/10'));li.appendChild(el('span',null,fdate(e.fecha)+(e.emocion?' · '+e.emocion:'')+(e.carga?' · carga: '+e.carga:'')+(e.frena?' · me frena: '+e.frena:'')+(e.causa?' · '+e.causa:'')+(e.ayuda?' → '+e.ayuda:'')));
+var x=el('button','ghost','✕');x.setAttribute('aria-label','Eliminar');x.onclick=function(){if(x.dataset.s){S.abr=S.abr.filter(function(y){return y!==e});save();rAbr()}else{x.dataset.s=1;x.textContent='¿Seguro?'}};
+var ed=el('button','ghost','✎');ed.setAttribute('aria-label','Editar');ed.onclick=function(){abrN=e.nivel;abrE=e.emocion||'';abrK=e.carga||'';abrF=e.frena||'';abrC=e.causa||'';abrH=e.ayuda||'';abrD=e.fecha;abrEdit=e.id;rAbr();window.scrollTo(0,0)};li.appendChild(ed);li.appendChild(x);c.appendChild(li)})}
+box.appendChild(c)}
+function inR(f){if(psiR==='0')return true;var c=new Date();c.setDate(c.getDate()-(+psiR));return f>=dstr(c)}
+function psiText(){
+var es=S.entries.filter(function(e){return inR(e.fecha)&&psiSel[e.id]!==false}).sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.id-b.id});
+var s='RESUMEN DE MI DIARIO\nPeríodo: '+(psiR==='0'?'todo el registro':'últimos '+psiR+' días')+'\n';
+var n={};es.forEach(function(e){emos(e.emocion).forEach(function(x){n[x]=(n[x]||0)+1})});
+var k=Object.keys(n).sort(function(a,b){return n[b]-n[a]});
+if(k.length)s+='\nEmociones más frecuentes: '+k.map(function(x){return x+' ('+n[x]+')'}).join(', ')+'\n';
+if(psiInc){var ks=Object.keys(S.check.done);s+='\nLISTA DE CHEQUEO\n';
+S.check.items.forEach(function(it){var c=ks.filter(function(x){var w=x.charAt(0)==='w';return (it.f==='s')===w&&inR(w?x.slice(1):x)&&S.check.done[x].indexOf(it.id)>=0}).length;
+s+='- '+it.n+': '+c+(it.f==='d'?' días':' semanas')+'\n'})}
+var ab=S.abr.filter(function(e){return inR(e.fecha)});
+if(ab.length){var sm=0,mx=0;ab.forEach(function(e){sm+=e.nivel;if(e.nivel>mx)mx=e.nivel});s+='\nMOMENTOS DE ABRUMO\n'+ab.length+' en el período · promedio '+(sm/ab.length).toFixed(1)+'/10 · más alto '+mx+'/10\n';ab.slice().sort(function(a,b){return a.id-b.id}).forEach(function(e){s+='- '+fdate(e.fecha)+': '+e.nivel+'/10'+(e.emocion?' · '+e.emocion:'')+(e.carga?' · carga: '+e.carga:'')+(e.frena?' · me frena: '+e.frena:'')+(e.causa?' · '+e.causa:'')+(e.ayuda?' · me ayudó o necesito: '+e.ayuda:'')+'\n'})}
+var sl=S.sue.filter(function(e){return inR(e.fecha)});
+if(sl.length){var av=sueAvg(sl);s+='\nSUEÑO\n'+sl.length+' noches registradas'+(av.h!=null?' · duermo en promedio '+hm(av.h):'')+(av.e!=null?' · al levantarme me sentía '+av.e.toFixed(1)+'/5 (1 agotada, 5 renovada)':'')+'\n';
+sl.slice().sort(function(a,b){return a.fecha<b.fecha?-1:1}).slice(-7).forEach(function(e){var x=sleepMin(e);s+='- '+sdate(e.fecha)+': '+(x!=null?hm(x):'—')+(e.lat?' · tardé '+e.lat+' min en dormirme':'')+(e.desp?' · '+e.desp+' despertares':'')+(e.ener!=null?' · me levanté '+e.ener+'/5':'')+(e.med?' · '+e.med+(e.medmg?' '+e.medmg+' mg':'')+(e.medh?' a las '+e.medh:''):'')+'\n'})}
+var pn2=S.pan.filter(function(e){return inR(e.fecha)});
+if(pn2.length){s+='\nAPARATOS ELECTRÓNICOS\n';pn2.slice().sort(function(a,b){return a.fecha<b.fecha?-1:1}).slice(-7).forEach(function(e){s+='- '+sdate(e.fecha)+(e.solte?' · solté a las '+e.solte:'')+(e.dia?' · día '+hm(+e.dia):'')+(e.noche?' · noche '+hm(+e.noche):'')+'\n'})}
+if(S.ps.tasks.length){s+='\nTAREAS DE MI PSICÓLOGA\n';S.ps.tasks.forEach(function(t){var c=0;Object.keys(S.ps.td).forEach(function(k){if(inR(k)&&S.ps.td[k].indexOf(t.id)>=0)c++});s+='- '+t.n+': '+c+' días\n'})}
+var nk=Object.keys(S.ps.nt);
+if(nk.length){s+='\nCÓMO MEJORAR (notas de mi psicóloga)\n';nk.forEach(function(k){s+='- '+k.split('|').slice(0,2).join(' · ').replace('>',' ')+': '+S.ps.nt[k]+'\n'})}
+s+='\nREGISTROS\n';
+if(!es.length)s+='(sin registros seleccionados)\n';
+es.forEach(function(e){s+='\n== '+fdate(e.fecha)+' ==\n';FIELDS.forEach(function(f){if(e[f.k]!=null)s+=lab(f)+': '+e[f.k]+'\n'})});
+return s}
+function sdate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'})}
+function tm(s){if(!s)return null;var p=s.split(':');return +p[0]*60+ +p[1]}
+function sleepMin(e){var b=tm(e.desperto);if(b==null)return null;var a=tm(e.dormi);if(a==null){var c0=tm(e.cama);if(c0==null)return null;a=c0+(+e.lat||0)}var d=b-a;if(d<0)d+=1440;d-=(+e.min||0);return d>0?d:0}
+function hm(m){var t=Math.round(m);return Math.floor(t/60)+' h '+String(t%60).padStart(2,'0')+' min'}
+function sueAvg(list){var m=0,mn=0,en=0,ne=0;list.forEach(function(e){var x=sleepMin(e);if(x!=null){m+=x;mn++}if(e.ener!=null){en+=+e.ener;ne++}});return{h:mn?m/mn:null,e:ne?en/ne:null}}
+var sueD={},sueEdit=null;
+var SF=[['fecha','Fecha de esta mañana','date'],['siesta','1. Ayer dormí siesta de ___ a ___ (total de todas las siestas; si no tomé, escribo No)','text'],['medmg','2. Ayer tomé (mg)','number'],['med','… de (medicamento)','text'],['medh','… a las (hora)','time'],['cama','3. Anoche me fui a la cama y apagué la luz a las','time'],['lat','4. Después de apagar la luz, concilié el sueño en aproximadamente (minutos)','number'],['dormi','¿A qué hora realmente me dormí?','time'],['desp','5. Mi sueño fue interrumpido (veces)','number'],['min','6. Mi sueño fue interrumpido durante (minutos en total)','number'],['salio','7. Anoche salí de la cama (veces)','number'],['desperto','8. Hoy me desperté a las','time'],['plan','9. Esta mañana tenía planeado despertar a las (déjalo en blanco si no planeé una hora)','time'],['levanto','10. Esta mañana salí de la cama a las','time'],['ener','11. Cuando me levanté esta mañana, me sentía (1 = agotada, 5 = renovada)','range',[1,5]],['notas','Notas (opcional)','area']];
+function rSue(){
+var box=$('sue');box.textContent='';
+if(!sueD.fecha)sueD.fecha=dstr(new Date());
+var c=el('div','card');
+c.appendChild(el('h3',null,'Diario de sueño'));
+c.appendChild(el('p','note',sueEdit?'Estás corrigiendo una noche ya guardada. Cambia lo que necesites y guarda.':'Lo lleno en la mañana, sobre la noche anterior. Si ya hay una noche con esa fecha, se reemplaza.'));
+SF.forEach(function(f){var k=f[0];c.appendChild(el('label','f',f[1]));var i;
+if(f[2]==='area')i=document.createElement('textarea');else{i=document.createElement('input');i.type=f[2]==='range'?'range':f[2];if(f[2]==='range'){i.min=f[3]?f[3][0]:0;i.max=f[3]?f[3][1]:10}if(f[2]==='number')i.min=0}
+if(f[2]==='range'){i.value=sueD[k]!=null?sueD[k]:(f[3]?3:5);sueD[k]=i.value;var v=el('span','rv',' '+i.value);i.oninput=function(){sueD[k]=i.value;v.textContent=' '+i.value};var w=el('div');w.appendChild(i);w.appendChild(v);c.appendChild(w)}
+else{i.value=sueD[k]||'';i.oninput=function(){sueD[k]=i.value};c.appendChild(i)}});
+var row=el('div','row');var sv=el('button','primary',sueEdit?'Guardar cambios':'Guardar mi noche');
+sv.onclick=function(){var e={id:Date.now()};Object.keys(sueD).forEach(function(k){if(sueD[k]!=='')e[k]=sueD[k]});S.sue=S.sue.filter(function(x){return x.fecha!==e.fecha&&x.id!==sueEdit});S.sue.push(e);save();sueD={};sueEdit=null;rSue()};
+row.appendChild(sv);c.appendChild(row);box.appendChild(c);
+var l=S.sue.slice().sort(function(a,b){return a.fecha<b.fecha?1:-1}).slice(0,14);
+if(l.length){var c2=el('div','card');c2.appendChild(el('h3',null,'Mis últimas noches'));
+var tw=el('div','tw'),tb=document.createElement('table'),hr=document.createElement('tr');
+['Fecha','Dormí','Despert.','Al levantarme',''].forEach(function(h,i){hr.appendChild(el('th',i?'':'l',h))});tb.appendChild(hr);
+l.forEach(function(e){var r=document.createElement('tr');var x=sleepMin(e);
+r.appendChild(el('td','l',sdate(e.fecha)));r.appendChild(el('td',null,x!=null?hm(x):'—'));r.appendChild(el('td',null,e.desp!=null?String(e.desp):'—'));r.appendChild(el('td',null,e.ener!=null?e.ener+'/5':'—'));
+var td=document.createElement('td');var ed=el('button','ghost','✎');ed.setAttribute('aria-label','Editar');ed.style.marginRight='4px';ed.onclick=function(){sueD={};Object.keys(e).forEach(function(k){if(k!=='id')sueD[k]=e[k]});sueEdit=e.id;rSue();window.scrollTo(0,0)};td.appendChild(ed);var d=el('button','ghost','✕');d.setAttribute('aria-label','Eliminar');d.onclick=function(){if(d.dataset.s){S.sue=S.sue.filter(function(y){return y!==e});save();rSue()}else{d.dataset.s=1;d.textContent='¿Seguro?'}};td.appendChild(d);r.appendChild(td);tb.appendChild(r)});
+tw.appendChild(tb);c2.appendChild(tw);
+var av=sueAvg(l);if(av.h!=null)c2.appendChild(el('p','note','Promedio de estas noches: '+hm(av.h)+(av.e!=null?' · al levantarme '+av.e.toFixed(1)+'/5':'')));
+box.appendChild(c2)}
+}
+var twk=mon(new Date());
+function tHas(k,id){return (S.ps.td[k]||[]).indexOf(id)>=0}
+function tTog(k,id){var a=S.ps.td[k]||(S.ps.td[k]=[]);var i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save()}
+function tasksCard(box){
+var c=el('div','card');c.appendChild(el('h3',null,'Tareas de mi psicóloga'));
+c.appendChild(el('p','note','Mi psicóloga escribe aquí las tareas de la semana. Se quedan iguales cada semana hasta que ella las cambie o las quite. Yo las marco cada día.'));
+var end=new Date(twk);end.setDate(end.getDate()+6);var fo={day:'numeric',month:'short'};
+var bar=el('div','row');bar.style.marginTop='0';bar.style.marginBottom='10px';
+var p=el('button','ghost','‹');p.setAttribute('aria-label','Semana anterior');p.onclick=function(){twk.setDate(twk.getDate()-7);rPsi()};
+var n=el('button','ghost','›');n.setAttribute('aria-label','Semana siguiente');n.onclick=function(){twk.setDate(twk.getDate()+7);rPsi()};
+var hy=el('button','ghost','Hoy');hy.onclick=function(){twk=mon(new Date());rPsi()};
+bar.appendChild(p);bar.appendChild(el('strong',null,twk.toLocaleDateString('es-CO',fo)+' – '+end.toLocaleDateString('es-CO',fo)));bar.appendChild(n);bar.appendChild(hy);c.appendChild(bar);
+if(!S.ps.tasks.length)c.appendChild(el('p','note','Aún no hay tareas. Mi psicóloga puede agregarlas abajo.'));
+else{var tw=el('div','tw'),tb=document.createElement('table'),hr=document.createElement('tr');hr.appendChild(el('th','l',''));
+for(var i=0;i<7;i++){var d=new Date(twk);d.setDate(d.getDate()+i);hr.appendChild(el('th',dstr(d)===dstr(new Date())?'td':'',DN[i]+' '+d.getDate()))}
+hr.appendChild(el('th',null,''));tb.appendChild(hr);
+S.ps.tasks.forEach(function(t){var r=document.createElement('tr');var tdn=document.createElement('td');tdn.className='l';var ti=document.createElement('input');ti.type='text';ti.value=t.n;ti.oninput=function(){t.n=ti.value;save()};tdn.appendChild(ti);r.appendChild(tdn);
+for(var j=0;j<7;j++){(function(j){var d=new Date(twk);d.setDate(d.getDate()+j);var k=dstr(d);var td=document.createElement('td');td.appendChild(ckb(tHas(k,t.id),function(){tTog(k,t.id);rPsi()},t.n+' '+k));r.appendChild(td)})(j)}
+var xd=document.createElement('td');var x=el('button','ghost','✕');x.setAttribute('aria-label','Quitar tarea');x.onclick=function(){if(x.dataset.s){S.ps.tasks=S.ps.tasks.filter(function(y){return y!==t});save();rPsi()}else{x.dataset.s=1;x.textContent='¿Seguro?'}};xd.appendChild(x);r.appendChild(xd);tb.appendChild(r)});
+tw.appendChild(tb);c.appendChild(tw)}
+var ar=el('div','set');var ai=document.createElement('input');ai.type='text';ai.placeholder='Nueva tarea de mi psicóloga…';var ab=el('button','primary','Añadir');
+ab.onclick=function(){if(ai.value.trim()){S.ps.tasks.push({id:Date.now(),n:ai.value.trim()});save();rPsi()}};ar.appendChild(ai);ar.appendChild(ab);c.appendChild(ar);box.appendChild(c)}
+var panD={},panEdit=null;
+var AP=['Celular','iPad','Computador','Televisión'];
+var PF=[['fecha','Fecha','date'],['solte','¿A qué hora solté el celular, el iPad y otros aparatos antes de dormir?','time'],['dia','Tiempo en aparatos durante el día (minutos)','number'],['noche','Tiempo en aparatos durante la noche, antes de dormir (minutos)','number'],['apar','¿Cuáles usé?','chips'],['notas','Notas (opcional)','area']];
+function rPan(){
+var box=$('pan');box.textContent='';
+if(!panD.fecha)panD.fecha=dstr(new Date());
+var c=el('div','card');c.appendChild(el('h3',null,'Aparatos electrónicos'));
+c.appendChild(el('p','note',panEdit?'Estás corrigiendo un registro guardado. Cambia lo que necesites y guarda.':'Anoto a qué hora suelto el celular y el iPad, y cuánto tiempo estuve en ellos. Si ya hay un registro con esa fecha, se reemplaza.'));
+PF.forEach(function(f){var k=f[0];c.appendChild(el('label','f',f[1]));
+if(f[2]==='chips'){var w=el('div','chips');chipsFor(w,panD[k],function(v){panD[k]=v;rPan()},AP);c.appendChild(w);return}
+var i=f[2]==='area'?document.createElement('textarea'):document.createElement('input');if(f[2]!=='area'){i.type=f[2];if(f[2]==='number')i.min=0}
+i.value=panD[k]||'';i.oninput=function(){panD[k]=i.value};c.appendChild(i)});
+var row=el('div','row');var sv=el('button','primary',panEdit?'Guardar cambios':'Guardar');
+sv.onclick=function(){var e={id:Date.now()};Object.keys(panD).forEach(function(k){if(panD[k]!=='')e[k]=panD[k]});S.pan=S.pan.filter(function(x){return x.fecha!==e.fecha&&x.id!==panEdit});S.pan.push(e);save();panD={};panEdit=null;rPan()};
+row.appendChild(sv);c.appendChild(row);box.appendChild(c);
+var l=S.pan.slice().sort(function(a,b){return a.fecha<b.fecha?1:-1}).slice(0,14);
+if(l.length){var c2=el('div','card');c2.appendChild(el('h3',null,'Mis últimos días'));
+var tw=el('div','tw'),tb=document.createElement('table'),hr=document.createElement('tr');
+['Fecha','Solté a las','Día','Noche',''].forEach(function(h,i){hr.appendChild(el('th',i?'':'l',h))});tb.appendChild(hr);
+l.forEach(function(e){var r=document.createElement('tr');
+r.appendChild(el('td','l',sdate(e.fecha)));r.appendChild(el('td',null,e.solte||'—'));r.appendChild(el('td',null,e.dia?hm(+e.dia):'—'));r.appendChild(el('td',null,e.noche?hm(+e.noche):'—'));
+var td=document.createElement('td');var ed=el('button','ghost','✎');ed.setAttribute('aria-label','Editar');ed.style.marginRight='4px';ed.onclick=function(){panD={};Object.keys(e).forEach(function(k){if(k!=='id')panD[k]=e[k]});panEdit=e.id;rPan();window.scrollTo(0,0)};td.appendChild(ed);
+var d=el('button','ghost','✕');d.setAttribute('aria-label','Eliminar');d.onclick=function(){if(d.dataset.s){S.pan=S.pan.filter(function(y){return y!==e});save();rPan()}else{d.dataset.s=1;d.textContent='¿Seguro?'}};td.appendChild(d);r.appendChild(td);tb.appendChild(r)});
+tw.appendChild(tb);c2.appendChild(tw);box.appendChild(c2)}
+}
+var psCtx='',psEd=false,psRe=function(){};
+function psSec(w,t){psCtx=t;w.appendChild(el('h3','ps-t',t))}
+function psD(w,t){psCtx=psCtx.split('>')[0]+'>'+t;w.appendChild(el('div','ps-d',t))}
+function psQA(w,q,a){
+a=String(a);var key=psCtx+'|'+q+'|'+a.slice(0,50);
+var d=el('div','ps-qa');d.appendChild(el('div','ps-q',q));
+d.appendChild(el('div','ps-a'+(S.ps.ul[key]?' ul':''),a));
+var nt=S.ps.nt[key];
+if(psEd){
+var bt=el('button','ps-b',S.ps.ul[key]?'Quitar subrayado':'Subrayar');bt.onclick=function(){if(S.ps.ul[key])delete S.ps.ul[key];else S.ps.ul[key]=1;save();psRe()};d.appendChild(bt);
+var nb=el('button','ps-b','Cómo mejorar');var ta=null;
+var op=function(){if(ta)return;ta=document.createElement('textarea');ta.placeholder='Cómo mejorar…';ta.value=nt||'';ta.oninput=function(){if(ta.value)S.ps.nt[key]=ta.value;else delete S.ps.nt[key];save()};d.appendChild(ta)};
+nb.onclick=op;d.appendChild(nb);if(nt)op();
+}else if(nt){var n=el('div','ps-n');n.appendChild(el('b',null,'Cómo mejorar: '));n.appendChild(document.createTextNode(nt));d.appendChild(n)}
+w.appendChild(d)}
+function psiDom(w){
+var root=w;psRe=function(){root.textContent='';psiDom(root)};
+var es=S.entries.filter(function(e){return inR(e.fecha)&&psiSel[e.id]!==false}).sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.id-b.id});
+w.appendChild(el('h2','ps-h','Resumen de mi diario'));
+w.appendChild(el('div','ps-sub','Período: '+(psiR==='0'?'todo el registro':'últimos '+psiR+' días')));
+function cnt(g){var n={};es.forEach(function(e){g(e).forEach(function(x){n[x]=(n[x]||0)+1})});return Object.keys(n).sort(function(a,b){return n[b]-n[a]}).map(function(x){return x+' ('+n[x]+')'})}
+var em=cnt(function(e){return emos(e.emocion)});
+if(em.length){psSec(w,'Emociones más frecuentes');w.appendChild(el('div','ps-a',em.join(' · ')))}
+var kw=cnt(function(e){return emos(e.claves)});
+if(kw.length){psSec(w,'Palabras clave');w.appendChild(el('div','ps-a',kw.join(' · ')))}
+if(psiInc){psSec(w,'Lista de chequeo');var ks=Object.keys(S.check.done);
+S.check.items.forEach(function(it){var c=ks.filter(function(x){var q=x.charAt(0)==='w';return (it.f==='s')===q&&inR(q?x.slice(1):x)&&S.check.done[x].indexOf(it.id)>=0}).length;psQA(w,it.n,c+(it.f==='d'?' días':' semanas'))})}
+var ab=S.abr.filter(function(e){return inR(e.fecha)}).sort(function(a,b){return a.id-b.id});
+if(ab.length){psSec(w,'Momentos de abrumo');var sm=0,mx=0;ab.forEach(function(e){sm+=e.nivel;if(e.nivel>mx)mx=e.nivel});
+psQA(w,'En resumen',ab.length+' momentos · promedio '+(sm/ab.length).toFixed(1)+'/10 · el más alto '+mx+'/10');
+ab.forEach(function(e){psD(w,fdate(e.fecha));psQA(w,'Nivel',e.nivel+'/10 · '+abrLvl(e.nivel));
+[['emocion','Cómo me sentía'],['carga','Lo que me está cargando'],['frena','Lo que me frena'],['causa','Lo que lo provocó'],['ayuda','Lo que me ayudó o necesito']].forEach(function(p){if(e[p[0]])psQA(w,p[1],e[p[0]])})})}
+var sl=S.sue.filter(function(e){return inR(e.fecha)}).sort(function(a,b){return a.fecha<b.fecha?-1:1});
+if(sl.length){psSec(w,'Sueño');var av=sueAvg(sl);
+psQA(w,'En resumen',sl.length+' noches'+(av.h!=null?' · duermo en promedio '+hm(av.h):'')+(av.e!=null?' · al levantarme me sentía '+av.e.toFixed(1)+'/5':''));
+sl.slice(-7).forEach(function(e){var x=sleepMin(e);psD(w,sdate(e.fecha));psQA(w,'Dormí',x!=null?hm(x):'—');
+if(e.dormi)psQA(w,'Me dormí realmente a las',e.dormi);if(e.lat)psQA(w,'Tardé en dormirme',e.lat+' min');if(e.desp)psQA(w,'Despertares',e.desp+(e.min?' · '+e.min+' min en total':''));if(e.ener!=null)psQA(w,'Al levantarme me sentía',e.ener+'/5');if(e.med)psQA(w,'Medicamento',e.med+(e.medmg?' '+e.medmg+' mg':'')+(e.medh?' a las '+e.medh:''))})}
+var pn=S.pan.filter(function(e){return inR(e.fecha)}).sort(function(a,b){return a.fecha<b.fecha?-1:1});
+if(pn.length){psSec(w,'Aparatos electrónicos');pn.slice(-7).forEach(function(e){psD(w,sdate(e.fecha));if(e.solte)psQA(w,'Solté los aparatos a las',e.solte);if(e.dia)psQA(w,'Tiempo en el día',hm(+e.dia));if(e.noche)psQA(w,'Tiempo en la noche',hm(+e.noche));if(e.apar)psQA(w,'Aparatos',e.apar)})}
+if(S.ps.tasks.length){psSec(w,'Tareas de mi psicóloga');S.ps.tasks.forEach(function(t){var c=0;Object.keys(S.ps.td).forEach(function(k){if(inR(k)&&S.ps.td[k].indexOf(t.id)>=0)c++});psQA(w,t.n,c+' días cumplida')})}
+psSec(w,'Registros');
+if(!es.length)w.appendChild(el('div','ps-a','Sin registros seleccionados.'));
+es.forEach(function(e){psD(w,fdate(e.fecha));FIELDS.forEach(function(f){if(e[f.k]!=null&&e[f.k]!=='')psQA(w,lab(f),String(e[f.k])+(f.t==='range'?'/10':''))})});
+}
+function showPsi(){
+var o=el('div','ov');var w=el('div','ovc');
+var p=el('div','psd');psiDom(p);w.appendChild(p);
+var tg=el('button','ghost',psEd?'Terminar de subrayar':'Subrayar y anotar');tg.style.marginRight='8px';tg.onclick=function(){psEd=!psEd;tg.textContent=psEd?'Terminar de subrayar':'Subrayar y anotar';psRe()};w.appendChild(tg);
+var x=el('button','primary','Cerrar');x.onclick=function(){o.remove()};w.appendChild(x);
+o.appendChild(w);document.body.appendChild(o)}
+function rPsi(){
+var box=$('psi');box.textContent='';
+tasksCard(box);
+var pv=el('div','psd');function upd(){pv.textContent='';psiDom(pv)}upd();
+var c=el('div','card');
+c.appendChild(el('h3',null,'Para mi psicóloga'));
+c.appendChild(el('p','note','El resumen se arma solo con lo que has anotado. Elige el período y quita lo que no quieras compartir; al final queda listo para mostrar.'));
+c.appendChild(mkSel([['7','Últimos 7 días'],['30','Últimos 30 días'],['0','Todo el registro']],psiR,function(v){psiR=v;rPsi()}));
+var lb=el('label','cb');var cb=document.createElement('input');cb.type='checkbox';cb.checked=psiInc;cb.onchange=function(){psiInc=cb.checked;upd()};
+lb.appendChild(cb);lb.appendChild(document.createTextNode(' Incluir lista de chequeo'));c.appendChild(lb);
+var l2=el('label','cb');var c2b=document.createElement('input');c2b.type='checkbox';c2b.checked=psEd;c2b.onchange=function(){psEd=c2b.checked;upd()};l2.appendChild(c2b);l2.appendChild(document.createTextNode(' Modo psicóloga: subrayar y escribir cómo mejorar'));c.appendChild(l2);
+c.appendChild(el('div','q','Registros a incluir'));
+var es=S.entries.filter(function(e){return inR(e.fecha)}).sort(function(a,b){return a.fecha<b.fecha?1:-1});
+if(!es.length)c.appendChild(el('p','note','No hay registros en este período.'));
+es.forEach(function(e){var l=el('label','cb');var x=document.createElement('input');x.type='checkbox';x.checked=psiSel[e.id]!==false;x.onchange=function(){psiSel[e.id]=x.checked;upd()};
+l.appendChild(x);l.appendChild(document.createTextNode(' '+fdate(e.fecha)+(e.emocion?' · '+e.emocion:'')));c.appendChild(l)});
+var row=el('div','row');var dl=el('button','ghost','Descargar resumen (.txt)');
+dl.onclick=function(){saveTxt('resumen-diario-emociones.txt',psiText())};
+var sh=el('button','primary','Mostrar a mi psicóloga');sh.onclick=showPsi;row.appendChild(sh);row.appendChild(dl);c.appendChild(row);box.appendChild(c);
+var pc=el('div','card');pc.appendChild(pv);box.appendChild(pc);
+}
+function rCfg(){
+var box=$('cfg');box.textContent='';var c=el('div','card');
+c.appendChild(el('h3',null,'Mis preguntas'));
+c.appendChild(el('p','note','Cambia el texto de cada pregunta o desactívala si no la necesitas.'));
+FIELDS.forEach(function(f){
+var r=el('div','set');var cb=document.createElement('input');cb.type='checkbox';cb.checked=!S.cfg.off[f.k];
+cb.onchange=function(){S.cfg.off[f.k]=!cb.checked;save()};
+var t=document.createElement('input');t.type='text';t.value=lab(f);
+t.oninput=function(){S.cfg.labels[f.k]=t.value;save()};
+r.appendChild(cb);r.appendChild(t);c.appendChild(r)});
+c.appendChild(el('h3',null,'Mis emociones'));
+c.appendChild(el('p','note','Una por línea. Aparecen como opciones al hacer un registro.'));
+var ta=document.createElement('textarea');ta.value=S.cfg.emotions.join('\n');
+ta.oninput=function(){S.cfg.emotions=ta.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);save()};
+c.appendChild(ta);
+box.appendChild(c);
+var c3=el('div','card');c3.appendChild(el('h3',null,'Mi sello y mi clave'));
+c3.appendChild(el('p','note','Mi nombre aparece en mi sello. La clave protege este diario en este dispositivo.'));
+var nn=document.createElement('input');nn.type='text';nn.value=S.lock?S.lock.name:'';nn.oninput=function(){if(S.lock&&nn.value.trim()){S.lock.name=nn.value.trim();save();rWho()}};c3.appendChild(nn);
+var np=document.createElement('input');np.type='password';np.inputMode='numeric';np.placeholder='Nueva clave (4 a 8 números)';np.style.marginTop='8px';c3.appendChild(np);
+var nb=el('button','ghost','Cambiar clave');nb.style.marginTop='8px';var nm2=el('p','note','');
+nb.onclick=function(){if(!/^\d{4,8}$/.test(np.value)){nm2.textContent='De 4 a 8 números.';return}sha(np.value).then(function(h){S.lock.ph=h;save();np.value='';nm2.textContent='Clave cambiada ✓'})};
+c3.appendChild(nb);c3.appendChild(nm2);box.appendChild(c3);
+}
+function saveTxt(n,t){try{if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(d)d.save({filename:n,data:t}).catch(function(){})}).catch(function(){});return}}catch(e){}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+function fh(s){return 'h'+s.split('').reduce(function(a,c){return (a*31+c.charCodeAt(0))|0},7)}
+function sha(s){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode('diario:'+s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}).catch(function(){return fh(s)})}catch(e){return Promise.resolve(fh(s))}}
+function sealEl(name){var s=el('div','seal');s.appendChild(el('span',null,(name||'?').trim().charAt(0).toUpperCase()));return s}
+function rWho(){var w=$('who');w.textContent='';if(!S.lock)return;w.appendChild(sealEl(S.lock.name));w.appendChild(el('span',null,'Diario personal de '+S.lock.name));var b=el('button','ghost','🔒 Bloquear');b.onclick=function(){showGate()};w.appendChild(b)}
+function showGate(){
+var old=$('gate');if(old)old.remove();
+document.body.classList.add('locked');
+var g=el('div','gate');g.id='gate';var c=el('div','gcard');var setup=!S.lock;
+c.appendChild(sealEl(setup?'✿':S.lock.name));
+c.appendChild(el('h2',null,setup?'Mi diario personal':'Diario de '+S.lock.name));
+c.appendChild(el('p','note',setup?'Antes de empezar, escribe tu nombre y crea una clave. Solo tú y tu psicóloga deben conocerla.':'Escribe tu clave para entrar.'));
+var nm=null;if(setup){nm=document.createElement('input');nm.type='text';nm.placeholder='Mi nombre';c.appendChild(nm)}
+var pw=document.createElement('input');pw.type='password';pw.inputMode='numeric';pw.placeholder=setup?'Crea una clave (4 a 8 números)':'Mi clave';pw.style.marginTop='8px';c.appendChild(pw);
+var msg=el('p','note','');c.appendChild(msg);
+var go=el('button','primary',setup?'Crear y entrar':'Entrar');
+function pass(){document.body.classList.remove('locked');g.remove();rWho()}
+function enter(){var p=pw.value;
+if(setup){var n=nm.value.trim();if(!n){msg.textContent='Escribe tu nombre.';return}if(!/^\d{4,8}$/.test(p)){msg.textContent='La clave debe tener de 4 a 8 números.';return}sha(p).then(function(h){S.lock={name:n,ph:h};save();pass()})}
+else sha(p).then(function(h){if(h===S.lock.ph)pass();else{msg.textContent='Esa clave no coincide.';pw.value=''}})}
+go.onclick=enter;pw.onkeydown=function(ev){if(ev.key==='Enter')enter()};c.appendChild(go);
+if(!setup){var fg=el('button','ghost','Olvidé mi clave');fg.style.marginTop='12px';fg.onclick=function(){if(fg.dataset.s){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{fg.dataset.s=1;fg.textContent='Esto borra todo el diario. Toca otra vez para confirmar'}};c.appendChild(fg)}
+g.appendChild(c);document.body.appendChild(g)}
+rForm();
+showGate();
+})();
+</script>
+</body>
+</html>
